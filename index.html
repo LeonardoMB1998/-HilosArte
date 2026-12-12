@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilos & Arte · Tejidos y Artesanías</title>
+<meta name="description" content="Tejidos a mano: gorros, zapatos de bebé, tapetes, manteles y muñecos. Artesanías: macetas, aretes, coronas navideñas y pulsos con nombres.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ========== VARIABLES ========== */
+:root{
+  --crema:      #fdf8f2;
+  --arena:      #f3e7d8;
+  --arena-2:    #ece0cf;
+  --terracota:  #c96f4a;
+  --terracota-2:#b25c3a;
+  --salvia:     #7d9471;
+  --marron:     #4a3428;
+  --texto:      #5c4a3f;
+  --blanco:     #ffffff;
+  --sombra:     0 6px 24px rgba(74,52,40,.10);
+  --sombra-hover: 0 16px 40px rgba(74,52,40,.18);
+  --radio: 20px;
+}
+
+/* ========== RESET ========== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,sans-serif;
+  background:var(--crema);
+  color:var(--texto);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3{font-family:'Fraunces',serif;color:var(--marron);line-height:1.15}
+
+/* ========== HEADER ========== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,248,242,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--arena-2);
+}
+.nav{
+  max-width:1200px;margin:0 auto;
+  padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700;color:var(--marron);
+}
+.logo span{font-size:1.6rem}
+.nav-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav-links a{
+  padding:8px 14px;border-radius:999px;font-size:.92rem;font-weight:500;
+  transition:.25s;
+}
+.nav-links a:hover{background:var(--arena);color:var(--terracota-2)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-weight:600;font-size:.95rem;
+  transition:.3s;border:2px solid transparent;
+}
+.btn-primario{background:var(--terracota);color:#fff;box-shadow:0 6px 18px rgba(201,111,74,.35)}
+.btn-primario:hover{background:var(--terracota-2);transform:translateY(-2px);box-shadow:0 10px 26px rgba(201,111,74,.45)}
+.btn-borde{border-color:var(--terracota);color:var(--terracota-2)}
+.btn-borde:hover{background:var(--terracota);color:#fff}
+
+/* ========== HERO ========== */
+.hero{
+  position:relative;overflow:hidden;
+  padding:80px 24px 90px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(201,111,74,.10), transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(125,148,113,.14), transparent 45%),
+    var(--crema);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(var(--arena-2) 1.2px, transparent 1.2px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%, #000 0%, transparent 72%);
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:900px;margin:0 auto;text-align:center;
+}
+.etiqueta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--arena);color:var(--terracota-2);
+  padding:7px 18px;border-radius:999px;
+  font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);margin-bottom:20px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--terracota);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;bottom:6px;width:100%;height:10px;
+  background:rgba(201,111,74,.18);border-radius:4px;z-index:-1;
+}
+.hero p{
+  font-size:clamp(1rem,2.2vw,1.15rem);
+  max-width:620px;margin:0 auto 34px;font-weight:300;
+}
+.hero-botones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ========== SECCIONES ========== */
+.seccion{max-width:1200px;margin:0 auto;padding:80px 24px}
+.seccion-cabecera{text-align:center;margin-bottom:44px}
+.seccion-cabecera h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.seccion-cabecera p{max-width:600px;margin:0 auto;font-weight:300}
+.linea-deco{
+  width:70px;height:4px;border-radius:4px;margin:18px auto 0;
+  background:linear-gradient(90deg,var(--terracota),var(--salvia));
+}
+
+/* ========== FILTROS ========== */
+.filtros{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;
+  margin-bottom:44px;
+}
+.filtro{
+  padding:10px 22px;border-radius:999px;
+  background:var(--blanco);border:1.5px solid var(--arena-2);
+  color:var(--texto);font-weight:500;font-size:.9rem;
+  transition:.25s;
+}
+.filtro:hover{border-color:var(--terracota);color:var(--terracota-2);transform:translateY(-2px)}
+.filtro.activo{
+  background:var(--marron);border-color:var(--marron);color:#fff;
+  box-shadow:0 8px 20px rgba(74,52,40,.25);
+}
+
+/* ========== GRID PRODUCTOS ========== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:26px;
+}
+.card{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  overflow:hidden;
+  box-shadow:var(--sombra);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s;
+  display:flex;flex-direction:column;
+  animation:aparecer .45s ease backwards;
+}
+.card:hover{transform:translateY(-8px);box-shadow:var(--sombra-hover)}
+@keyframes aparecer{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.card-img{
+  position:relative;
+  aspect-ratio:4/3;
+  display:grid;place-items:center;
+  font-size:4.6rem;
+  overflow:hidden;
+}
+.card-img::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.4px, transparent 1.4px);
+  background-size:18px 18px;opacity:.6;
+}
+.card-img .emoji{
+  position:relative;z-index:1;
+  filter:drop-shadow(0 8px 14px rgba(74,52,40,.22));
+  transition:transform .4s cubic-bezier(.2,.8,.3,1);
+}
+.card:hover .card-img .emoji{transform:scale(1.14) rotate(-4deg)}
+
+/* Paletas por categoría */
+.pal-tejidos{background:linear-gradient(140deg,#f6ded0,#e9c3ad)}
+.pal-artesanias{background:linear-gradient(140deg,#e2e8d9,#c8d5bc)}
+.pal-navidad{background:linear-gradient(140deg,#f4dcdc,#dfbdbd)}
+
+.badge{
+  position:absolute;top:12px;left:12px;z-index:2;
+  background:rgba(255,255,255,.92);
+  color:var(--marron);
+  font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;
+  backdrop-filter:blur(4px);
+}
+
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;gap:8px}
+.card-body h3{font-size:1.1rem}
+.card-body .desc{font-size:.86rem;font-weight:300;color:#8a7768;flex:1}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.precio{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:700;color:var(--terracota-2)}
+.card-btn{
+  background:var(--arena);color:var(--marron);
+  padding:9px 16px;border-radius:999px;
+  font-size:.82rem;font-weight:600;transition:.25s;
+}
+.card-btn:hover{background:var(--marron);color:#fff}
+
+/* ========== CÓMO COMPRAR ========== */
+.pasos{
+  background:var(--arena);
+  border-radius:32px;
+  padding:70px 24px;
+  margin-top:40px;
+}
+.pasos-grid{
+  max-width:1050px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;
+}
+.paso{
+  background:var(--crema);
+  border-radius:var(--radio);
+  padding:30px 24px;
+  text-align:center;
+  box-shadow:0 4px 16px rgba(74,52,40,.06);
+  transition:.3s;
+}
+.paso:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.paso-num{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--terracota);color:#fff;
+  display:grid;place-items:center;
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;
+  margin:0 auto 16px;
+}
+.paso h3{font-size:1.05rem;margin-bottom:8px}
+.paso p{font-size:.88rem;font-weight:300}
+
+/* ========== CONTACTO ========== */
+.contacto{
+  background:linear-gradient(135deg,var(--marron),#6b4c3a);
+  color:#f4ebe2;
+  border-radius:32px;
+  padding:64px 32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.contacto::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1.4px, transparent 1.4px);
+  background-size:24px 24px;
+}
+.contacto > *{position:relative;z-index:1}
+.contacto h2{color:#fff;font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:14px}
+.contacto p{max-width:560px;margin:0 auto 30px;font-weight:300;color:#e8dbcf}
+.contacto-botones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contacto .btn-primario{background:#25D366;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.contacto .btn-primario:hover{background:#1eb955;box-shadow:0 12px 30px rgba(37,211,102,.45)}
+.contacto .btn-borde{border-color:rgba(255,255,255,.5);color:#fff}
+.contacto .btn-borde:hover{background:#fff;color:var(--marron);border-color:#fff}
+
+/* ========== FOOTER ========== */
+footer{
+  text-align:center;
+  padding:40px 24px 50px;
+  font-size:.85rem;
+  color:#a3917f;
+}
+footer strong{color:var(--marron)}
+
+/* ========== MODAL ========== */
+.modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(74,52,40,.55);
+  backdrop-filter:blur(6px);
+  display:grid;place-items:center;
+  padding:24px;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.modal.abierto{opacity:1;pointer-events:auto}
+.modal-caja{
+  background:var(--crema);
+  border-radius:26px;
+  max-width:440px;width:100%;
+  overflow:hidden;
+  transform:scale(.92) translateY(14px);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1);
+  box-shadow:0 30px 70px rgba(0,0,0,.35);
+  position:relative;
+}
+.modal.abierto .modal-caja{transform:scale(1) translateY(0)}
+.modal-img{
+  aspect-ratio:16/10;
+  display:grid;place-items:center;font-size:5.4rem;
+}
+.modal-info{padding:26px}
+.modal-info h3{font-size:1.4rem;margin-bottom:6px}
+.modal-info .desc{font-size:.92rem;font-weight:300;margin-bottom:18px}
+.modal-precio{
+  font-family:'Fraunces',serif;font-size:1.7rem;font-weight:700;
+  color:var(--terracota-2);margin-bottom:20px;
+}
+.modal-info .btn{width:100%;justify-content:center}
+.cerrar{
+  position:absolute;top:12px;right:14px;z-index:5;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.9);
+  display:grid;place-items:center;
+  font-size:1.2rem;color:var(--marron);
+  transition:.25s;box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.cerrar:hover{background:var(--terracota);color:#fff;transform:rotate(90deg)}
+
+/* ========== REVEAL ========== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ========== BOTÓN FLOTANTE WHATSAPP ========== */
+.wa-flotante{
+  position:fixed;bottom:24px;right:24px;z-index:150;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 8px 26px rgba(37,211,102,.45);
+  transition:.3s;
+}
+.wa-flotante:hover{transform:scale(1.1) rotate(6deg)}
+.wa-flotante svg{width:30px;height:30px;fill:currentColor}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:760px){
+  .nav-links{display:none}
+  .hero{padding:60px 20px 70px}
+  .seccion{padding:60px 18px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+  .card-img{font-size:3.2rem}
+  .card-body{padding:14px 14px 16px}
+  .card-body h3{font-size:.96rem}
+  .card-body .desc{font-size:.78rem}
+  .card-footer{flex-direction:column;align-items:flex-start;gap:10px}
+  .card-btn{width:100%;text-align:center}
+  .precio{font-size:1rem}
+  .pasos{padding:50px 18px;border-radius:24px}
+  .contacto{padding:50px 22px;border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav class="nav">
+    <a href="#inicio" class="logo"><span>🧶</span> Hilos & Arte</a>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn-primario" style="padding:9px 20px;font-size:.88rem">Pedir ahora</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="etiqueta">✦ Hecho a mano, con amor ✦</div>
+    <h1>Tejidos y artesanías que <em>abrigan el alma</em></h1>
+    <p>Gorros, zapatitos de bebé, tapetes, manteles y muñecos tejidos a mano. Además, macetas, aretes, coronas navideñas y pulsos personalizados con nombres.</p>
+    <div class="hero-botones">
+      <a href="#catalogo" class="btn btn-primario">Ver catálogo 🧺</a>
+      <a href="#contacto" class="btn btn-borde">Hacer un pedido</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATÁLOGO ================= -->
+<section class="seccion" id="catalogo">
+  <div class="seccion-cabecera reveal">
+    <h2>Nuestro catálogo</h2>
+    <p>Piezas únicas elaboradas una por una. Puedes elegir colores, tallas y personalizar muchos de nuestros productos.</p>
+    <div class="linea-deco"></div>
+  </div>
+
+  <div class="filtros reveal" id="filtros">
+    <button class="filtro activo" data-cat="todos">Todos</button>
+    <button class="filtro" data-cat="tejidos">🧶 Tejidos</button>
+    <button class="filtro" data-cat="artesanias">🎨 Artesanías</button>
+    <button class="filtro" data-cat="navidad">🎄 Navideño</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ================= CÓMO COMPRAR ================= -->
+<section class="seccion" id="como-comprar">
+  <div class="seccion-cabecera reveal">
+    <h2>¿Cómo comprar?</h2>
+    <p>Comprar es muy fácil. Solo sigue estos tres pasos.</p>
+    <div class="linea-deco"></div>
+  </div>
+
+  <div class="pasos reveal">
+    <div class="pasos-grid">
+      <div class="paso">
+        <div class="paso-num">1</div>
+        <h3>Elige tu producto</h3>
+        <p>Explora el catálogo y escoge la pieza que más te guste. Anota el nombre y el color que prefieres.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">2</div>
+        <h3>Escríbenos</h3>
+        <p>Contáctanos por WhatsApp y cuéntanos qué necesitas. Coordinamos colores, tallas y personalización.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">3</div>
+        <h3>Recibe tu pedido</h3>
+        <p>Tejemos tu pieza con dedicación y te la enviamos. ¡Lista para regalar o para ti!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="seccion" id="contacto">
+  <div class="contacto reveal">
+    <h2>Hagamos algo bonito juntos</h2>
+    <p>¿Tienes una idea en mente? Escríbenos y la hacemos realidad. Aceptamos pedidos personalizados para regalos, baby showers, navidad y más.</p>
+    <div class="contacto-botones">
+      <a class="btn btn-primario" id="waGeneral" href="#" target="_blank" rel="noopener">
+        💬 Escribir por WhatsApp
+      </a>
+      <a class="btn btn-borde" href="mailto:hola@hilosyarte.com">✉️ Enviar un correo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p><strong>Hilos & Arte</strong> · Tejidos y artesanías hechas a mano</p>
+  <p style="margin-top:6px">© <span id="anio"></span> Todos los derechos reservados · Hecho con 🧡 y mucha lana</p>
+</footer>
+
+<!-- ================= BOTÓN FLOTANTE ================= -->
+<a class="wa-flotante" id="waFlotante" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.42-9.41a9.36 9.36 0 0 1 9.41 9.42c0 5.19-4.23 9.41-9.42 9.41zM20.5 3.49A11.32 11.32 0 0 0 12.04.02C5.79.02.71 5.1.71 11.35c0 2 .52 3.95 1.51 5.67L.62 23.02l6.14-1.61a11.3 11.3 0 0 0 5.28 1.35h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01z"/></svg>
+</a>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="modal-caja">
+    <button class="cerrar" id="cerrarModal" aria-label="Cerrar">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-info">
+      <h3 id="modalTitulo"></h3>
+      <p class="desc" id="modalDesc"></p>
+      <div class="modal-precio" id="modalPrecio"></div>
+      <a class="btn btn-primario" id="modalWa" href="#" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   ========================================================= */
+const WHATSAPP = "56912345678"; // ← Cambia por tu número (código país + número, sin + ni espacios)
+
+/* =========================================================
+   PRODUCTOS
+   ========================================================= */
+const productos = [
+  // ---------- TEJIDOS ----------
+  {
+    id: 1,
+    nombre: "Gorro con pompón",
+    categoria: "tejidos",
+    emoji: "🧢",
+    pal: "pal-tejidos",
+    precio: "$12.000",
+    desc: "Gorro tejido en lana suave con pompón. Disponible en varios colores y tallas."
+  },
+  {
+    id: 2,
+    nombre: "Gorro de bebé con orejitas",
+    categoria: "tejidos",
+    emoji: "👶",
+    pal: "pal-tejidos",
+    precio: "$9.000",
+    desc: "Tierno gorrito de bebé con orejitas y cordones. Ideal para regalo de nacimiento."
+  },
+  {
+    id: 3,
+    nombre: "Zapatitos de bebé",
+    categoria: "tejidos",
+    emoji: "🩰",
+    pal: "pal-tejidos",
+    precio: "$10.000",
+    desc: "Zapatitos tejidos a crochet, suaves y abrigadores. Tallas de 0 a 12 meses."
+  },
+  {
+    id: 4,
+    nombre: "Tapete redondo",
+    categoria: "tejidos",
+    emoji: "🟤",
+    pal: "pal-tejidos",
+    precio: "$25.000",
+    desc: "Tapete circular tejido en hilo de algodón. Resistente y fácil de lavar."
+  },
+  {
+    id: 5,
+    nombre: "Mantel calado",
+    categoria: "tejidos",
+    emoji: "🍽️",
+    pal: "pal-tejidos",
+    precio: "$35.000",
+    desc: "Mantel tejido con delicado calado. Elegante para tu mesa en ocasiones especiales."
+  },
+  {
+    id: 6,
+    nombre: "Muñeco amigurumi",
+    categoria: "tejidos",
+    emoji: "🧸",
+    pal: "pal-tejidos",
+    precio: "$15.000",
+    desc: "Muñeco tejido a crochet, personalizable en color y personaje. ¡El regalo perfecto!"
+  },
+  {
+    id: 7,
+    nombre: "Bufanda tejida",
+    categoria: "tejidos",
+    emoji: "🧣",
+    pal: "pal-tejidos",
+    precio: "$14.000",
+    desc: "Bufanda larga y abrigadora, tejida en lana gruesa. Variedad de colores."
+  },
+  {
+    id: 8,
+    nombre: "Cojín tejido",
+    categoria: "tejidos",
+    emoji: "🛋️",
+    pal: "pal-tejidos",
+    precio: "$18.000",
+    desc: "Funda de cojín tejida a mano con textura acogedora. Da calidez a cualquier rincón."
+  },
+
+  // ---------- ARTESANÍAS ----------
+  {
+    id: 9,
+    nombre: "Maceta con planta plástica",
+    categoria: "artesanias",
+    emoji: "🪴",
+    pal: "pal-artesanias",
+    precio: "$8.000",
+    desc: "Maceta decorada a mano con planta artificial. No necesita riego, siempre verde."
+  },
+  {
+    id: 10,
+    nombre: "Aretes artesanales",
+    categoria: "artesanias",
+    emoji: "💎",
+    pal: "pal-artesanias",
+    precio: "$6.000",
+    desc: "Aretes hechos a mano con materiales ligeros. Diseños únicos y llamativos."
+  },
+  {
+    id: 11,
+    nombre: "Pulso con nombre",
+    categoria: "artesanias",
+    emoji: "📿",
+    pal: "pal-artesanias",
+    precio: "$5.000",
+    desc: "Pulsera personalizada con el nombre que elijas. Colores a gusto del cliente."
+  },
+  {
+    id: 12,
+    nombre: "Pulso con nombre (doble)",
+    categoria: "artesanias",
+    emoji: "🎀",
+    pal: "pal-artesanias",
+    precio: "$7.000",
+    desc: "Pulso doble con nombres de amigos, pareja o familia. Un detalle inolvidable."
+  },
+  {
+    id: 13,
+    nombre: "Portavasos decorado",
+    categoria: "artesanias",
+    emoji: "☕",
+    pal: "pal-artesanias",
+    precio: "$4.000",
+    desc: "Set de portavasos artesanales, perfectos para regalar o decorar tu hogar."
+  },
+  {
+    id: 14,
+    nombre: "Llavero personalizado",
+    categoria: "artesanias",
+    emoji: "🔑",
+    pal: "pal-artesanias",
+    precio: "$3.500",
+    desc: "Llavero hecho a mano con iniciales o nombre. Ideal como recuerdo de eventos."
+  },
+
+  // ---------- NAVIDAD ----------
+  {
+    id: 15,
+    nombre: "Corona navideña",
+    categoria: "navidad",
+    emoji: "🎄",
+    pal: "pal-navidad",
+    precio: "$22.000",
+    desc: "Corona navideña elaborada a mano con detalles decorativos. Para tu puerta o pared."
+  },
+  {
+    id: 16,
+    nombre: "Corona navideña mini",
+    categoria: "navidad",
+    emoji: "🔔",
+    pal: "pal-navidad",
+    precio: "$12.000",
+    desc: "Versión pequeña de nuestra corona navideña. Perfecta para puertas interiores."
+  },
+  {
+    id: 17,
+    nombre: "Adorno navideño tejido",
+    categoria: "navidad",
+    emoji: "⭐",
+    pal: "pal-navidad",
+    precio: "$4.000",
+    desc: "Adornos tejidos para el árbol: estrellas, botas y muñecos de nieve."
+  },
+  {
+    id: 18,
+    nombre: "Botas navideñas",
+    categoria: "navidad",
+    emoji: "🧦",
+    pal: "pal-navidad",
+    precio: "$9.000",
+    desc: "Botas tejidas para colgar en la chimenea o decorar. Personalizables con nombre."
+  }
+];
+
+/* =========================================================
+   RENDERIZADO
+   ========================================================= */
+const grid = document.getElementById("grid");
+let filtroActual = "todos";
+
+function crearTarjeta(p, index) {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.style.animationDelay = (index * 0.045) + "s";
+  card.innerHTML = `
+    <div class="card-img ${p.pal}">
+      <span class="badge">${p.categoria === "tejidos" ? "Tejido" : p.categoria === "navidad" ? "Navidad" : "Artesanía"}</span>
+      <span class="emoji">${p.emoji}</span>
+    </div>
+    <div class="card-body">
+      <h3>${p.nombre}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="card-footer">
+        <span class="precio">${p.precio}</span>
+        <button class="card-btn" data-id="${p.id}">Ver más</button>
+      </div>
+    </div>
+  `;
+  card.querySelector(".card-btn").addEventListener("click", () => abrirModal(p));
+  return card;
+}
+
+function renderizar(categoria = "todos") {
+  grid.innerHTML = "";
+  const lista = categoria === "todos"
+    ? productos
+    : productos.filter(p => p.categoria === categoria);
+
+  lista.forEach((p, i) => grid.appendChild(crearTarjeta(p, i)));
+
+  if (lista.length === 0) {
+    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:40px;color:#a3917f">No hay productos en esta categoría.</p>`;
+  }
+}
+
+/* =========================================================
+   FILTROS
+   ========================================================= */
+document.querySelectorAll(".filtro").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filtro").forEach(b => b.classList.remove("activo"));
+    btn.classList.add("activo");
+    filtroActual = btn.dataset.cat;
+    renderizar(filtroActual);
+  });
+});
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const modalTitulo = document.getElementById("modalTitulo");
+const modalDesc = document.getElementById("modalDesc");
+const modalPrecio = document.getElementById("modalPrecio");
+const modalWa = document.getElementById("modalWa");
+
+function abrirModal(p) {
+  modalImg.className = "modal-img " + p.pal;
+  modalImg.textContent = p.emoji;
+  modalTitulo.textContent = p.nombre;
+  modalDesc.textContent = p.desc;
+  modalPrecio.textContent = p.precio;
+  modalWa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+    `¡Hola! Me interesa el producto "${p.nombre}" (${p.precio}). ¿Está disponible?`
+  )}`;
+  modal.classList.add("abierto");
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarModal() {
+  modal.classList.remove("abierto");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("cerrarModal").addEventListener("click", cerrarModal);
+modal.addEventListener("click", e => { if (e.target === modal) cerrarModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarModal(); });
+
+/* =========================================================
+   WHATSAPP GENERAL
+   ========================================================= */
+const msgGeneral = encodeURIComponent("¡Hola! Vengo desde la web de Hilos & Arte y me gustaría hacer un pedido. 🧶");
+document.getElementById("waGeneral").href = `https://wa.me/${WHATSAPP}?text=${msgGeneral}`;
+document.getElementById("waFlotante").href = `https://wa.me/${WHATSAPP}?text=${msgGeneral}`;
+
+/* =========================================================
+   REVEAL AL SCROLL
+   ========================================================= */
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach(entrada => {
+    if (entrada.isIntersecting) {
+      entrada.target.classList.add("visible");
+      observador.unobserve(entrada.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observador.observe(el));
+
+/* =========================================================
+   INICIALIZACIÓN
+   ========================================================= */
+renderizar();
+document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
